@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/silkandshine
+    username: silkandshine
+    password: silkandshine
+  jpa:
+    show-sql: true
+
+logging:
+  level:
+    com.silkandshine: DEBUG
+    org.springframework.security: DEBUG
