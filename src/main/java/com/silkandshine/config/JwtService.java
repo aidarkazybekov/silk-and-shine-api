@@ -1,4 +1,4 @@
-package com.silkandshine.auth.service;
+package com.silkandshine.config;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
