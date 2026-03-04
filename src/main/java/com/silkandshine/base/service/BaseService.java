@@ -1,7 +1,7 @@
 package com.silkandshine.base.service;
 
 import com.silkandshine.base.entity.DateAudit;
-import com.silkandshine.base.model.BaseMapper;
+import com.silkandshine.base.dto.BaseMapper;
 import com.silkandshine.base.repository.BaseRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;

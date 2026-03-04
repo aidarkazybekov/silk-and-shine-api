@@ -1,7 +1,7 @@
 package com.silkandshine.base.controller;
 
 import com.silkandshine.base.entity.DateAudit;
-import com.silkandshine.base.model.BaseResponse;
+import com.silkandshine.base.dto.BaseResponse;
 import com.silkandshine.base.service.BaseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;

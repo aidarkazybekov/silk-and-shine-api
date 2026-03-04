@@ -1,4 +1,4 @@
-package com.silkandshine.auth.model.request;
+package com.silkandshine.auth.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;

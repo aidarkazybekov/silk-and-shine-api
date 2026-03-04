@@ -32,6 +32,7 @@ public class SecurityConfig {
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(request -> {
                             request.requestMatchers("/auth/**").permitAll();
+                            request.requestMatchers(HttpMethod.POST, "/contacts/form").permitAll();
                             request.anyRequest().authenticated();
                         }
                 )
