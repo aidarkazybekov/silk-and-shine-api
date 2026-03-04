@@ -1,6 +1,6 @@
 package com.silkandshine.base.exception;
 
-import com.silkandshine.base.model.BaseResponse;
+import com.silkandshine.base.dto.BaseResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;

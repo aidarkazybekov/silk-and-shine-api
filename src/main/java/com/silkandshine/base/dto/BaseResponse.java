@@ -1,4 +1,4 @@
-package com.silkandshine.base.model;
+package com.silkandshine.base.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;

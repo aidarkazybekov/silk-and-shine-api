@@ -1,10 +1,10 @@
 package com.silkandshine.auth.controller;
 
-import com.silkandshine.auth.model.response.AdminUserResponse;
-import com.silkandshine.auth.model.request.LoginRequest;
-import com.silkandshine.auth.model.response.LoginResponse;
+import com.silkandshine.auth.dto.response.AdminUserResponse;
+import com.silkandshine.auth.dto.request.LoginRequest;
+import com.silkandshine.auth.dto.response.LoginResponse;
 import com.silkandshine.auth.service.AuthService;
-import com.silkandshine.base.model.BaseResponse;
+import com.silkandshine.base.dto.BaseResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

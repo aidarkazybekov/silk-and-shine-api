@@ -1,4 +1,4 @@
-package com.silkandshine.auth.model.response;
+package com.silkandshine.auth.dto.response;
 
 import lombok.*;
 

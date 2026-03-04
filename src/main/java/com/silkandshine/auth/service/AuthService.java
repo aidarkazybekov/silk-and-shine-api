@@ -1,9 +1,9 @@
 package com.silkandshine.auth.service;
 
 import com.silkandshine.auth.entity.AdminUser;
-import com.silkandshine.auth.model.request.LoginRequest;
-import com.silkandshine.auth.model.response.AdminUserResponse;
-import com.silkandshine.auth.model.response.LoginResponse;
+import com.silkandshine.auth.dto.request.LoginRequest;
+import com.silkandshine.auth.dto.response.AdminUserResponse;
+import com.silkandshine.auth.dto.response.LoginResponse;
 import com.silkandshine.config.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.BadCredentialsException;
