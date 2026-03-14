@@ -20,4 +20,7 @@ public class AdminUser extends DateAudit {
 
     @Column(length = 255)
     private String email;
+
+    @Column(name = "password_change_required", nullable = false)
+    private Boolean passwordChangeRequired = false;
 }

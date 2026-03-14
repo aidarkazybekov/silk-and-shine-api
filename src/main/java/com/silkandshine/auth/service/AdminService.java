@@ -28,6 +28,10 @@ public class AdminService {
         return repository.existsByUsername(username);
     }
 
+    public AdminUser save(AdminUser user) {
+        return repository.save(user);
+    }
+
     public AdminUserResponse toResponse(AdminUser user) {
         return AdminUserResponse.builder()
                 .id(user.getId())

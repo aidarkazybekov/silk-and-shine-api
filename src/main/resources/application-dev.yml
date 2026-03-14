@@ -15,4 +15,4 @@ app:
   jwt:
     secret: dev-only-secret-key-not-for-production-use-min-256-bits-long
   cors:
-    allowed-origins: https://dev.silkandshine.com, https://www.dev.silkandshine.com
+    allowed-origins: http://localhost:3000,http://localhost:4200,http://127.0.0.1:5500

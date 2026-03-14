@@ -1,5 +1,6 @@
 package com.silkandshine.auth.controller;
 
+import com.silkandshine.auth.dto.request.ChangePasswordRequest;
 import com.silkandshine.auth.dto.request.RefreshRequest;
 import com.silkandshine.auth.dto.response.AdminUserResponse;
 import com.silkandshine.auth.dto.request.LoginRequest;
@@ -38,5 +39,13 @@ public class AuthController {
             Authentication authentication) {
         AdminUserResponse response = authService.getCurrentUser(authentication.getName());
         return ResponseEntity.ok(BaseResponse.ok(response));
+    }
+
+    @PatchMapping("/change-password")
+    public ResponseEntity<BaseResponse<Void>> changePassword(
+            @Valid @RequestBody ChangePasswordRequest request,
+            Authentication authentication) {
+        authService.changePassword(authentication.getName(), request);
+        return ResponseEntity.ok(BaseResponse.ok(null, "Password changed successfully"));
     }
 }

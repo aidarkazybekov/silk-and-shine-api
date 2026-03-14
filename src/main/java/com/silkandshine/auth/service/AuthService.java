@@ -1,6 +1,7 @@
 package com.silkandshine.auth.service;
 
 import com.silkandshine.auth.entity.AdminUser;
+import com.silkandshine.auth.dto.request.ChangePasswordRequest;
 import com.silkandshine.auth.dto.request.LoginRequest;
 import com.silkandshine.auth.dto.response.AdminUserResponse;
 import com.silkandshine.auth.dto.response.LoginResponse;
@@ -25,7 +26,7 @@ public class AuthService {
             throw new BadCredentialsException("Invalid username or password");
         }
 
-        return buildLoginResponse(user.getUsername());
+        return buildLoginResponse(user);
     }
 
     public LoginResponse refresh(String refreshToken) {
@@ -34,9 +35,9 @@ public class AuthService {
         }
 
         String username = jwtService.extractUsername(refreshToken);
-        adminUserService.findByUsername(username);
+        AdminUser user = adminUserService.findByUsername(username);
 
-        return buildLoginResponse(username);
+        return buildLoginResponse(user);
     }
 
     public AdminUserResponse getCurrentUser(String username) {
@@ -44,11 +45,24 @@ public class AuthService {
         return adminUserService.toResponse(user);
     }
 
-    private LoginResponse buildLoginResponse(String username) {
+    public void changePassword(String username, ChangePasswordRequest request) {
+        AdminUser user = adminUserService.findByUsername(username);
+
+        if (!passwordEncoder.matches(request.currentPassword(), user.getPasswordHash())) {
+            throw new BadCredentialsException("Current password is incorrect");
+        }
+
+        user.setPasswordHash(passwordEncoder.encode(request.newPassword()));
+        user.setPasswordChangeRequired(false);
+        adminUserService.save(user);
+    }
+
+    private LoginResponse buildLoginResponse(AdminUser user) {
         return LoginResponse.builder()
-                .accessToken(jwtService.generateAccessToken(username))
-                .refreshToken(jwtService.generateRefreshToken(username))
-                .username(username)
+                .accessToken(jwtService.generateAccessToken(user.getUsername()))
+                .refreshToken(jwtService.generateRefreshToken(user.getUsername()))
+                .username(user.getUsername())
+                .passwordChangeRequired(user.getPasswordChangeRequired())
                 .build();
     }
 }
