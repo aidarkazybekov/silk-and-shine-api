@@ -10,3 +10,9 @@ logging:
   level:
     com.silkandshine: INFO
     org.springframework.security: WARN
+
+app:
+  cors:
+    allowed-origins:
+      - https://silkandshine.com
+      - https://www.silkandshine.com

@@ -2,6 +2,7 @@ package com.silkandshine.contact.controller;
 
 import com.silkandshine.base.controller.BaseController;
 import com.silkandshine.base.dto.BaseResponse;
+import com.silkandshine.contact.dto.AdminNotesRequest;
 import com.silkandshine.contact.dto.ContactRequest;
 import com.silkandshine.contact.dto.ContactResponse;
 import com.silkandshine.contact.entity.Contact;
@@ -43,8 +44,8 @@ public class ContactController extends BaseController<Contact, ContactRequest, C
     @PatchMapping("/{id}/notes")
     public ResponseEntity<BaseResponse<ContactResponse>> addNotes(
             @PathVariable Long id,
-            @RequestBody String notes) {
-        ContactResponse response = service.addAdminNotes(id, notes);
+            @RequestBody AdminNotesRequest request) {
+        ContactResponse response = service.addAdminNotes(id, request.notes());
         return ResponseEntity.ok(BaseResponse.ok(response, "Notes updated"));
     }
 
