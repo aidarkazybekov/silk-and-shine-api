@@ -1,5 +1,6 @@
 package com.silkandshine.auth.controller;
 
+import com.silkandshine.auth.dto.request.RefreshRequest;
 import com.silkandshine.auth.dto.response.AdminUserResponse;
 import com.silkandshine.auth.dto.request.LoginRequest;
 import com.silkandshine.auth.dto.response.LoginResponse;
@@ -27,8 +28,8 @@ public class AuthController {
 
     @PostMapping("/refresh")
     public ResponseEntity<BaseResponse<LoginResponse>> refresh(
-            @RequestBody String refreshToken) {
-        LoginResponse response = authService.refresh(refreshToken);
+            @RequestBody RefreshRequest request) {
+        LoginResponse response = authService.refresh(request.refreshToken());
         return ResponseEntity.ok(BaseResponse.ok(response, "Token refreshed"));
     }
 

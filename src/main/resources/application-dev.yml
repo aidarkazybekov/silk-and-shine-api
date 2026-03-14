@@ -10,3 +10,9 @@ logging:
   level:
     com.silkandshine: DEBUG
     org.springframework.security: DEBUG
+
+app:
+  jwt:
+    secret: dev-only-secret-key-not-for-production-use-min-256-bits-long
+  cors:
+    allowed-origins: https://dev.silkandshine.com, https://www.dev.silkandshine.com
