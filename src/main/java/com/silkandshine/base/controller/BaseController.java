@@ -5,6 +5,7 @@ import com.silkandshine.base.dto.BaseResponse;
 import com.silkandshine.base.service.BaseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -38,8 +39,11 @@ public abstract class BaseController<Entity extends DateAudit, Request, Response
     }
 
     @GetMapping("/page")
-    public ResponseEntity<BaseResponse<Page<Response>>> getAllPaged(Pageable pageable) {
-        Page<Response> responses = service.getAll(pageable);
+    public ResponseEntity<BaseResponse<Page<Response>>> getAllPaged(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        size = Math.min(size, 100);
+        Page<Response> responses = service.getAll(PageRequest.of(page, size));
         return ResponseEntity.ok(BaseResponse.ok(responses));
     }
 
