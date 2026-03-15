@@ -35,6 +35,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(request -> {
                             request.requestMatchers("/auth/**").permitAll();
                             request.requestMatchers(HttpMethod.POST, "/contacts/form").permitAll();
+                            request.requestMatchers(HttpMethod.GET, "/services").permitAll();
+                            request.requestMatchers(HttpMethod.GET, "/testimonials").permitAll();
+                            request.requestMatchers(HttpMethod.GET, "/content/**").permitAll();
                             request.anyRequest().authenticated();
                         }
                 )
