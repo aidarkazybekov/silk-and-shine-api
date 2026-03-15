@@ -1,4 +1,4 @@
-package com.silkandshine.cms.dto;
+package com.silkandshine.cms.dto.response;
 
 import lombok.*;
 
