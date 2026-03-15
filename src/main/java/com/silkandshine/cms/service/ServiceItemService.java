@@ -1,9 +1,9 @@
 package com.silkandshine.cms.service;
 
 import com.silkandshine.base.service.BaseService;
-import com.silkandshine.cms.dto.ServiceItemMapper;
-import com.silkandshine.cms.dto.ServiceItemRequest;
-import com.silkandshine.cms.dto.ServiceItemResponse;
+import com.silkandshine.cms.dto.mapper.ServiceItemMapper;
+import com.silkandshine.cms.dto.request.ServiceItemRequest;
+import com.silkandshine.cms.dto.response.ServiceItemResponse;
 import com.silkandshine.cms.entity.ServiceItem;
 import com.silkandshine.cms.repository.ServiceItemRepository;
 import jakarta.transaction.Transactional;
