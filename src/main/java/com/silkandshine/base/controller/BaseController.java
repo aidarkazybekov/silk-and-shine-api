@@ -3,6 +3,7 @@ package com.silkandshine.base.controller;
 import com.silkandshine.base.entity.DateAudit;
 import com.silkandshine.base.dto.BaseResponse;
 import com.silkandshine.base.service.BaseService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -19,7 +20,7 @@ public abstract class BaseController<Entity extends DateAudit, Request, Response
     protected final BaseService<Entity, Request, Response> service;
 
     @PostMapping
-    public ResponseEntity<BaseResponse<Response>> create(@RequestBody Request request) {
+    public ResponseEntity<BaseResponse<Response>> create(@Valid @RequestBody Request request) {
         Response response = service.create(request);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
@@ -48,7 +49,7 @@ public abstract class BaseController<Entity extends DateAudit, Request, Response
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<BaseResponse<Response>> update(@PathVariable Long id, @RequestBody Request request) {
+    public ResponseEntity<BaseResponse<Response>> update(@PathVariable Long id, @Valid @RequestBody Request request) {
         Response response = service.update(id, request);
         return ResponseEntity.ok(BaseResponse.ok(response, "Updated successfully"));
     }
