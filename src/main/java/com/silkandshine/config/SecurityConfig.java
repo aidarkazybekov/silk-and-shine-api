@@ -38,7 +38,8 @@ public class SecurityConfig {
                             request.requestMatchers(HttpMethod.GET, "/admin/services/public").permitAll();
                             request.requestMatchers(HttpMethod.GET, "/admin/testimonials/public").permitAll();
                             request.requestMatchers(HttpMethod.GET, "/admin/content/**").permitAll();
-                            request.anyRequest().authenticated();
+                            request.requestMatchers(HttpMethod.GET, "/admin/content/public/**").permitAll();
+                    request.anyRequest().authenticated();
                         }
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
