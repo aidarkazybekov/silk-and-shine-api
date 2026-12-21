@@ -28,6 +28,10 @@ app:
     secret: ${JWT_SECRET:change-me-in-production-this-is-a-placeholder-key-min-256-bits}
     access-token-expiration: 3600000    # 1 hour
     refresh-token-expiration: 604800000 # 7 days
+  admin: # first admin account, created on start only when none exists
+    username: ${ADMIN_USERNAME:admin}
+    password: ${ADMIN_PASSWORD:}
+    email: ${ADMIN_EMAIL:}
   s3:
     bucket: ${S3_BUCKET:silk-and-shine-uploads}
     region: ${S3_REGION:us-west-2}
