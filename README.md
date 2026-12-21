@@ -39,6 +39,24 @@ docker compose up -d postgres
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
+### First admin account
+
+There is no default admin. When the database has none, the app creates one on start from:
+
+| Variable | Meaning |
+|----------|---------|
+| `ADMIN_PASSWORD` | Required, at least 12 characters |
+| `ADMIN_USERNAME` | Optional, `admin` by default |
+| `ADMIN_EMAIL` | Optional |
+
+Docker Compose reads them from a `.env` file, which Git ignores. Change the password after the
+first login, then remove `ADMIN_PASSWORD`.
+
+`V1__Admin_Users.sql` was edited to remove a public default password, so a database created
+before that fails Flyway validation. For a local database, run `docker compose down -v` (this
+deletes its data). To keep the data, run Flyway `repair` once; `V7` then deletes the default
+admin if its password was never changed.
+
 ### Build
 
 ```bash

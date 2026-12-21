@@ -362,4 +362,4 @@ Flyway V2__seed_data.sql pre-populates:
 - 6 services (from current index.html pricing)
 - 4 testimonials (from current index.html)
 - All site_content key-value pairs (from current HTML text)
-- 1 default admin user (admin / to be changed on first login)
+- No default admin: the first one is created from `ADMIN_PASSWORD` on start

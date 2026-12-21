@@ -535,13 +535,9 @@ CREATE INDEX idx_page_views_session_id ON page_views(session_id);
 
 **Step 2: Create V2__seed_data.sql**
 
-Seed the database with content from the current index.html. The admin password is BCrypt hash of "admin123" (to be changed on first login).
+Seed the database with content from the current index.html. No admin account is seeded: the app creates the first one from `ADMIN_PASSWORD`.
 
 ```sql
--- Default admin user (password: admin123 — CHANGE IMMEDIATELY)
-INSERT INTO admin_users (username, password_hash, email) VALUES
-('admin', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'admin@silkandshine.com');
-
 -- Services from current index.html
 INSERT INTO service_items (title, price_min, price_max, duration, description, sort_order) VALUES
 ('Chairs and Armchairs', 15.00, 50.00, '10-30 min', 'Deep steam cleaning for chairs and armchairs', 1),
@@ -1186,7 +1182,7 @@ Expected: Application starts on port 8080, Flyway runs migrations.
 ```bash
 curl -X POST http://localhost:8080/api/admin/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"username":"admin","password":"admin123"}'
+  -d '{"username":"admin","password":"'"$ADMIN_PASSWORD"'"}'
 ```
 
 Expected: `{"accessToken":"eyJ...","refreshToken":"eyJ...","expiresIn":3600000}`
@@ -1780,7 +1776,7 @@ curl -X POST http://localhost/api/contact \
 # Login
 TOKEN=$(curl -s -X POST http://localhost/api/admin/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"username":"admin","password":"admin123"}' | jq -r '.accessToken')
+  -d '{"username":"admin","password":"'"$ADMIN_PASSWORD"'"}' | jq -r '.accessToken')
 
 # View contacts
 curl -s http://localhost/api/admin/contacts -H "Authorization: Bearer $TOKEN" | jq '.content | length'
